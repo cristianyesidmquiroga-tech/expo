@@ -538,6 +538,8 @@ public class salario extends javax.swing.JFrame {
     } catch (NumberFormatException e) {
         JOptionPane.showMessageDialog(this, "Por favor verifique que los campos numericos contengan valores validos");
     }
+        System.out.println("holaaaaa");
+        System.out.println("que tal? ");
     }//GEN-LAST:event_btn_agregarActionPerformed
 
     private void cb_generoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cb_generoActionPerformed
