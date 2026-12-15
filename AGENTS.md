@@ -31,4 +31,5 @@ Aplicación de escritorio en Java Swing, hecha en NetBeans como trabajo de forma
 
 - `pom.xml`: proyecto Maven de NetBeans.
 - `src/main/java/salario/salario.java`: ventana (`JFrame`) con los datos del trabajador, el cálculo salarial y los botones Calcular, Agregar y Eliminar Todo.
+- `src/main/java/salario/CalculoSalario.java`: valor de la hora ordinaria y total a pagar con horas extra y festivas.
 - `src/main/java/salario/salario.form`: diseño de la ventana que usa el editor visual de NetBeans.

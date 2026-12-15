@@ -7,8 +7,6 @@ package salario;
 
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
-import javax.swing.JOptionPane;
-import javax.swing.table.DefaultTableModel;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
  
@@ -35,8 +33,6 @@ public class salario extends javax.swing.JFrame {
         total_pagar.setEditable(false);
         setResizable(false);
     }
-
-
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -404,55 +400,16 @@ public class salario extends javax.swing.JFrame {
         }
         
         // VALIDACION 2: Verificar que todos los campos esten llenos
-        if (txt_nombre.getText().trim().isEmpty()) {
-            JOptionPane.showMessageDialog(this, "El campo NOMBRE esta vacio");
-            return;
-        }
-        
-        if (txt_correo.getText().trim().isEmpty()) {
-            JOptionPane.showMessageDialog(this, "El campo CORREO esta vacio");
-            return;
-        }
-        
-        if (txt_cedula.getText().trim().isEmpty()) {
-            JOptionPane.showMessageDialog(this, "El campo CEDULA esta vacio");
-            return;
-        }
-        
-        if (txt_idempleado.getText().trim().isEmpty()) {
-            JOptionPane.showMessageDialog(this, "El campo ID EMPLEADO esta vacio");
-            return;
-        }
-        
-        if (txt_cargo.getText().trim().isEmpty()) {
-            JOptionPane.showMessageDialog(this, "El campo CARGO esta vacio");
-            return;
-        }
-        
-        if (txt_salario_base.getText().trim().isEmpty()) {
-            JOptionPane.showMessageDialog(this, "El campo SALARIO BASE esta vacio");
-            return;
-        }
-        
-        if (txt_aux_transporte.getText().trim().isEmpty()) {
-            JOptionPane.showMessageDialog(this, "El campo AUXILIO DE TRANSPORTE esta vacio");
-            return;
-        }
-        
-        if (txt_horas_extra_diurnas.getText().trim().isEmpty()) {
-            JOptionPane.showMessageDialog(this, "El campo HORAS EXTRA DIURNAS esta vacio (ingrese 0 si no tiene)");
-            return;
-        }
-        
-        if (txt_horas_extra_nocturnas.getText().trim().isEmpty()) {
-            JOptionPane.showMessageDialog(this, "El campo HORAS EXTRA NOCTURNAS esta vacio (ingrese 0 si no tiene)");
-            return;
-        }
-        
-        if (txt_horas_festivas.getText().trim().isEmpty()) {
-            JOptionPane.showMessageDialog(this, "El campo HORAS FESTIVAS esta vacio (ingrese 0 si no tiene)");
-            return;
-        }
+        if (vacio(txt_nombre, "El campo NOMBRE esta vacio")) return;
+        if (vacio(txt_correo, "El campo CORREO esta vacio")) return;
+        if (vacio(txt_cedula, "El campo CEDULA esta vacio")) return;
+        if (vacio(txt_idempleado, "El campo ID EMPLEADO esta vacio")) return;
+        if (vacio(txt_cargo, "El campo CARGO esta vacio")) return;
+        if (vacio(txt_salario_base, "El campo SALARIO BASE esta vacio")) return;
+        if (vacio(txt_aux_transporte, "El campo AUXILIO DE TRANSPORTE esta vacio")) return;
+        if (vacio(txt_horas_extra_diurnas, "El campo HORAS EXTRA DIURNAS esta vacio (ingrese 0 si no tiene)")) return;
+        if (vacio(txt_horas_extra_nocturnas, "El campo HORAS EXTRA NOCTURNAS esta vacio (ingrese 0 si no tiene)")) return;
+        if (vacio(txt_horas_festivas, "El campo HORAS FESTIVAS esta vacio (ingrese 0 si no tiene)")) return;
         
         // VALIDACION 3: Validar correo electronico (debe tener @)
         String correo = txt_correo.getText().trim();
@@ -486,11 +443,7 @@ public class salario extends javax.swing.JFrame {
         }
         
         // VALIDACION 6: Verificar que se haya calculado el total
-        if (total_pagar.getText().trim().isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Debe calcular el salario antes de agregar el empleado. Presione el boton CALCULAR");
-            return;
-        }
-        
+        if (vacio(total_pagar, "Debe calcular el salario antes de agregar el empleado. Presione el boton CALCULAR")) return;
         // Obtener todos los valores de los campos
         String nombre = txt_nombre.getText().trim();
         int cedula = Integer.parseInt(txt_cedula.getText().trim());
@@ -616,35 +569,12 @@ public class salario extends javax.swing.JFrame {
 
     private void btn_calcularActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_calcularActionPerformed
         try {
-        // VALIDACION 1: Verificar que el campo salario base este lleno
-        if (txt_salario_base.getText().trim().isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Debe ingresar el salario base");
-            return;
-        }
-        
-        // VALIDACION 2: Verificar que el campo auxilio de transporte este lleno
-        if (txt_aux_transporte.getText().trim().isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Debe ingresar el auxilio de transporte");
-            return;
-        }
-        
-        // VALIDACION 3: Verificar que el campo horas extra diurnas este lleno
-        if (txt_horas_extra_diurnas.getText().trim().isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Debe ingresar las horas extra diurnas (ingrese 0 si no tiene)");
-            return;
-        }
-        
-        // VALIDACION 4: Verificar que el campo horas extra nocturnas este lleno
-        if (txt_horas_extra_nocturnas.getText().trim().isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Debe ingresar las horas extra nocturnas (ingrese 0 si no tiene)");
-            return;
-        }
-        
-        // VALIDACION 5: Verificar que el campo horas festivas este lleno
-        if (txt_horas_festivas.getText().trim().isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Debe ingresar las horas festivas/dominicales (ingrese 0 si no tiene)");
-            return;
-        }
+        // VALIDACIONES 1 a 5: los campos del calculo deben estar llenos
+        if (vacio(txt_salario_base, "Debe ingresar el salario base")) return;
+        if (vacio(txt_aux_transporte, "Debe ingresar el auxilio de transporte")) return;
+        if (vacio(txt_horas_extra_diurnas, "Debe ingresar las horas extra diurnas (ingrese 0 si no tiene)")) return;
+        if (vacio(txt_horas_extra_nocturnas, "Debe ingresar las horas extra nocturnas (ingrese 0 si no tiene)")) return;
+        if (vacio(txt_horas_festivas, "Debe ingresar las horas festivas/dominicales (ingrese 0 si no tiene)")) return;
         
         // VALIDACION 6: Validar que el salario no tenga mas de 10 digitos
         String salarioTexto = txt_salario_base.getText().trim();
@@ -660,28 +590,8 @@ public class salario extends javax.swing.JFrame {
         double horasExtraNocturnas = Double.parseDouble(txt_horas_extra_nocturnas.getText().trim());
         double horasFestivas = Double.parseDouble(txt_horas_festivas.getText().trim());
         
-        // PASO 1: Calcular el valor de una hora ordinaria
-        // Se trabajan 7 horas por 6 dias a la semana = 42 horas semanales
-        // Un mes tiene aproximadamente 4.3 semanas = 180 horas mensuales
-        double valorHoraOrdinaria = salarioBase / 180;
-        
-        // PASO 2: Calcular el valor de las horas extras
-        // Hora extra diurna vale 25% mas que una hora ordinaria
-        double valorHoraExtraDiurna = valorHoraOrdinaria * 1.25;
-        
-        // Hora extra nocturna vale 75% mas que una hora ordinaria
-        double valorHoraExtraNocturna = valorHoraOrdinaria * 1.75;
-        
-        // Hora festiva/dominical vale 75% mas que una hora ordinaria
-        double valorHoraFestiva = valorHoraOrdinaria * 1.75;
-        
-        // PASO 3: Calcular cuanto dinero se paga por cada tipo de hora extra
-        double pagoExtraDiurna = horasExtraDiurnas * valorHoraExtraDiurna;
-        double pagoExtraNocturna = horasExtraNocturnas * valorHoraExtraNocturna;
-        double pagoFestivas = horasFestivas * valorHoraFestiva;
-        
-        // PASO 4: Calcular el total a pagar
-        double totalPagar = salarioBase + auxilioTransporte + pagoExtraDiurna + pagoExtraNocturna + pagoFestivas;
+        double valorHoraOrdinaria = CalculoSalario.valorHora(salarioBase);
+        double totalPagar = CalculoSalario.total(salarioBase, auxilioTransporte, horasExtraDiurnas, horasExtraNocturnas, horasFestivas);
         
         // PASO 5: Mostrar los resultados en los campos
         valor_hora.setText(String.format("%.2f", valorHoraOrdinaria));
@@ -694,6 +604,12 @@ public class salario extends javax.swing.JFrame {
         JOptionPane.showMessageDialog(this, "Por favor ingrese solo numeros validos en los campos numericos");
     }
     }//GEN-LAST:event_btn_calcularActionPerformed
+    private boolean vacio(javax.swing.JTextField campo, String mensaje) {
+        if (!campo.getText().trim().isEmpty()) return false;
+        JOptionPane.showMessageDialog(this, mensaje);
+        return true;
+    }
+
 // Metodo para limpiar todos los campos
     private void limpiarCampos() {
         txt_nombre.setText("");
